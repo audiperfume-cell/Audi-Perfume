@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audi Perfume - Tinh Hoa Nước Hoa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root { --gold: #D4AF37; --black: #1a1a1a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        
+        header { padding: 20px; text-align: center; background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--gold); text-decoration: none; letter-spacing: 5px; font-weight: bold; }
+
+        .hero { height: 30vh; background: var(--black); display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 10px; }
+
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        
+        .card { border: 1px solid #f2f2f2; padding: 15px; text-align: center; transition: 0.4s; border-radius: 8px; }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 380px; object-fit: cover; margin-bottom: 15px; border-radius: 4px; }
+        .card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 10px; }
+        .price { color: var(--gold); font-weight: bold; font-size: 1.3rem; margin-bottom: 15px; display: block; }
+        .price small { text-decoration: line-through; color: #999; font-size: 0.9rem; margin-left: 10px; }
+        
+        .btn-buy { background: var(--black); color: #fff; border: none; padding: 12px; width: 100%; cursor: pointer; font-weight: 600; border-radius: 4px; transition: 0.3s; }
+        .btn-buy:hover { background: var(--gold); }
+
+        /* Form đặt hàng căn giữa tuyệt đối */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; }
+        .modal-content { 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #fff; padding: 35px; width: 95%; max-width: 420px; border-radius: 12px; 
+        }
+        .modal-content h2 { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 20px; color: var(--black); }
+        
+        input, textarea, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; font-size: 15px; }
+        .btn-submit { background: var(--gold); color: #fff; border: none; padding: 15px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 15px; font-size: 1.1rem; border-radius: 6px; }
+        
+        footer { background: #111; color: #fff; padding: 40px; text-align: center; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+<header><a href="#" class="logo">AUDI PERFUME</a></header>
+
+<section class="hero">
+    <div>
+        <h1>AUDI PERFUME</h1>
+        <p style="letter-spacing: 3px; font-size: 0.8rem; font-weight: 300;">THE ART OF LUXURY FRAGRANCE</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="product-grid">
+        <div class="card">
+            <img src="ex.jpg" alt="Exquisite">
+            <h3>Exquisite</h3>
+            <span class="price">350.000đ <small>450.000đ</small></span>
+            <button class="btn-buy" onclick="openOrder('Exquisite')">MUA NGAY</button>
+        </div>
+        <div class="card">
+            <img src="luxury.jpg" alt="Luxury">
+            <h3>Luxury</h3>
+            <span class="price">350.000đ <small>450.000đ</small></span>
+            <button class="btn-buy" onclick="openOrder('Luxury')">MUA NGAY</button>
+        </div>
+        <div class="card">
+            <img src="for her.jpg" alt="For Her">
+            <h3>For Her</h3>
+            <span class="price">350.000đ <small>450.000đ</small></span>
+            <button class="btn-buy" onclick="openOrder('For Her')">MUA NGAY</button>
+        </div>
+        <div class="card">
+            <img src="sweet.jpg" alt="Sweet">
+            <h3>Sweet</h3>
+            <span class="price">350.000đ <small>450.000đ</small></span>
+            <button class="btn-buy" onclick="openOrder('Sweet')">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <h2>THÔNG TIN GIAO HÀNG</h2>
+        <p id="display-prod" style="text-align: center; font-weight: 600; color: var(--gold); margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;"></p>
+        <form id="checkout-form">
+            <input type="text" id="cust_name" placeholder="Họ và tên khách hàng" required>
+            <input type="tel" id="cust_phone" placeholder="Số điện thoại" required>
+            <textarea id="cust_addr" placeholder="Địa chỉ nhận hàng (Số nhà, đường, phường/xã...)" rows="3" required></textarea>
+            <select id="cust_pay">
+                <option value="Thanh toán COD">Thanh toán khi nhận hàng (COD)</option>
+                <option value="Chuyển khoản">Chuyển khoản ngân hàng</option>
+            </select>
+            <button type="submit" class="btn-submit" id="btn-status">XÁC NHẬN ĐẶT HÀNG</button>
+            <button type="button" onclick="closeOrder()" style="width:100%; background:none; border:none; margin-top:15px; color:#999; cursor:pointer; font-size: 13px;">Hủy bỏ</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p style="color: var(--gold); font-weight: bold; margin-bottom: 10px;">AUDI PERFUME</p>
+    <p style="font-size: 0.9rem; color: #888;">Email: audiperfume@gmai.com</p>
+    <p style="font-size: 0.8rem; color: #555; margin-top: 20px;">&copy; 2026 Bản quyền thuộc về Audi Perfume</p>
+</footer>
+
+<script>
+    // Khởi tạo EmailJS với Public Key của bạn
+    emailjs.init("spgTa4JdEvrDB3ynn");
+
+    let selectedProduct = "";
+
+    function openOrder(name) {
+        selectedProduct = name;
+        document.getElementById('display-prod').innerText = "Sản phẩm chọn: " + name;
+        document.getElementById('orderModal').style.display = 'block';
+    }
+
+    function closeOrder() {
+        document.getElementById('orderModal').style.display = 'none';
+    }
+
+    document.getElementById('checkout-form').onsubmit = function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('btn-status');
+        btn.innerText = "ĐANG XỬ LÝ...";
+        btn.disabled = true;
+
+        // Các biến này phải trùng khớp 100% với dấu {{ }} trong EmailJS
+        const params = {
+            from_name: document.getElementById('cust_name').value,
+            phone: document.getElementById('cust_phone').value,
+            address: document.getElementById('cust_addr').value,
+            payment: document.getElementById('cust_pay').value,
+            products: selectedProduct,
+            total: "350.000 VNĐ"
+        };
+
+        emailjs.send("service_nstn29", "template_h91qph8", params)
+            .then(function() {
+                alert("Chúc mừng! Audi Perfume đã nhận được đơn hàng của bạn.");
+                closeOrder();
+                document.getElementById('checkout-form').reset();
+                btn.innerText = "XÁC NHẬN ĐẶT HÀNG";
+                btn.disabled = false;
+            }, function(err) {
+                alert("Lỗi kết nối: " + err.text);
+                btn.innerText = "THỬ LẠI";
+                btn.disabled = false;
+            });
+    };
+
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('orderModal')) closeOrder();
+    }
+</script>
+</body>
+</html>
